@@ -173,20 +173,75 @@
     /* ============================================================
        7. 관심사 (id="interests")
        ============================================================ */
-    #interests ul {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
+    .interest-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
     }
 
-    #interests li {
+    .interest {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.1rem;
+      background-color: #ffffff;
+      border: 1px solid #e8ecf1;
+      border-radius: 12px;
+    }
+
+    .interest-icon {
+      flex: 0 0 auto;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      line-height: 1;
       background-color: #ebf4ff;
-      color: #2b6cb0;
+      border-radius: 12px;
+    }
+
+    .interest-body {
+      min-width: 0;
+    }
+
+    .interest-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #1a202c;
+      line-height: 1.35;
+      margin-bottom: 0.2rem;
+    }
+
+    .interest-desc {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #a0aec0;
+      margin-bottom: 0.6rem;
+    }
+
+    .interest-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .interest-links a {
+      display: inline-block;
+      font-size: 0.82rem;
       font-weight: 600;
-      font-size: 0.95rem;
-      padding: 0.5rem 1rem;
+      color: #2b6cb0;
+      background-color: #ebf4ff;
+      padding: 0.25rem 0.7rem;
       border-radius: 999px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .interest-links a:hover {
+      background-color: #2b6cb0;
+      color: #ffffff;
+      text-decoration: none;
     }
 
     /* ============================================================
@@ -197,14 +252,78 @@
       padding-left: 1.2rem;
     }
 
-    #activities .activity p:last-child {
-      margin-bottom: 0;
+    #activities .activity p:last-of-type {
+      margin-bottom: 0.9rem;
+    }
+
+    .activity-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .activity-tags span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #2b6cb0;
+      background-color: #ebf4ff;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
     }
 
     /* ============================================================
        9. 프로젝트 (id="projects")
           카드 전체가 링크: 아이콘 + 제목 + 설명, 호버 시 흔들림 + 화살표 안내
-       ============================================================ */
+       ============================================================ /
+    / 카테고리 바로가기 */
+    .project-cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-cats a {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #2d3748;
+      background-color: #f1f5f9;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .project-cats a:hover {
+      background-color: #2b6cb0;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* 카테고리 묶음 */
+    .project-group {
+      margin-top: 1.8rem;
+      scroll-margin-top: 80px;
+    }
+
+    .project-group-title {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #1f2933;
+      margin-bottom: 0.8rem;
+    }
+
+    .project-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #2b6cb0;
+      background-color: #ebf4ff;
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+    }
+
     .project-list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -383,8 +502,13 @@
         margin-bottom: 1.4rem;
       }
 
-      .project-list {
+      .project-list,
+      .interest-list {
         grid-template-columns: 1fr;
+      }
+
+      .project-group {
+        scroll-margin-top: 70px;
       }
 
       .project {
@@ -447,16 +571,64 @@
     <!-- ---------- 섹션: 관심사 ---------- -->
     <section id="interests" class="section">
       <h2>관심사</h2>
-      <ul>
-        <li>영화 감상</li>
-      </ul>
+      <div class="interest-list">
+        <div class="interest">
+          <span class="interest-icon" aria-hidden="true">🎬</span>
+          <div class="interest-body">
+            <h3 class="interest-title">영화·예능 감상</h3>
+            <p class="interest-desc">영화와 예능을 보며 쉬는 시간을 좋아해요.</p>
+            <div class="interest-links">
+              <a href="https://programs.sbs.co.kr/enter/runningman" target="_blank" rel="noopener">런닝맨 ↗</a>
+              <a href="https://www.netflix.com/kr/" target="_blank" rel="noopener">넷플릭스 ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="interest">
+          <span class="interest-icon" aria-hidden="true">🎧</span>
+          <div class="interest-body">
+            <h3 class="interest-title">노래 감상</h3>
+            <p class="interest-desc">아이유 노래를 즐겨 들어요.</p>
+            <div class="interest-links">
+              <a href="https://www.youtube.com/results?search_query=%EC%95%84%EC%9D%B4%EC%9C%A0+%ED%95%98%EB%A3%A8+%EB%81%9D+MV" target="_blank" rel="noopener">하루 끝 뮤비 ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="interest">
+          <span class="interest-icon" aria-hidden="true">☕</span>
+          <div class="interest-body">
+            <h3 class="interest-title">카페 투어</h3>
+            <p class="interest-desc">분위기 좋은 카페를 찾아다녀요.</p>
+            <div class="interest-links">
+              <a href="https://www.google.com/maps/search/%EB%82%B4+%EC%A3%BC%EB%B3%80+%EC%B9%B4%ED%8E%98" target="_blank" rel="noopener">근처 카페 ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="interest">
+          <span class="interest-icon" aria-hidden="true">🚶</span>
+          <div class="interest-body">
+            <h3 class="interest-title">산책</h3>
+            <p class="interest-desc">걸으며 머리를 식히는 시간을 좋아해요.</p>
+            <div class="interest-links">
+              <a href="https://www.google.com/maps/search/%EB%82%B4+%EC%A3%BC%EB%B3%80+%EC%82%B0%EC%B1%85%EB%A1%9C" target="_blank" rel="noopener">근처 산책길 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ---------- 섹션: 주요 활동 ---------- -->
     <section id="activities" class="section">
       <h2>주요 활동</h2>
       <div class="activity">
-        <p>영화관에 가서 영화를 감상합니다.</p>
+        <p>영화관에서 영화를 보거나 예능과 영화를 집에서 즐기며 하루의 피로를 풉니다.</p>
+        <p>좋아하는 노래를 들으며 동네를 산책하고, 마음에 드는 카페에 들러 맛있는 디저트를 먹으며 여유를 즐깁니다.</p>
+        <div class="activity-tags">
+          <span>🎬 영화 감상</span>
+          <span>🎧 노래 듣기</span>
+          <span>☕ 카페 가기</span>
+          <span>🍰 디저트 먹기</span>
+          <span>🚶 산책하기</span>
+        </div>
       </div>
     </section>
 
@@ -464,198 +636,223 @@
     <section id="projects" class="section">
       <h2>프로젝트</h2>
 
-      <!-- 개별 프로젝트 항목 (반복 시 이 <a class="project">를 복사) -->
-      <div class="project-list">
-        <a class="project" href="file.html" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">✅</span>
-          <div class="project-body">
-            <h3 class="project-title">오늘의 할 일 관리</h3>
-            <p class="project-desc">하루 동안 해야 할 일을 정리하고 확인할 수 있는 할 일 관리 페이지</p>
-          </div>
-        </a>
-        <a class="project" href="code_artifact (1).html" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">📛</span>
-          <div class="project-body">
-            <h3 class="project-title">디지털 이름 도장 생성 앱</h3>
-            <p class="project-desc">행정 서류 및 공문서 작성을 자주 처리하는 교사를 위한 도장 만들기</p>
-          </div>
-        </a>
-        <a class="project" href="code_artifact (3).html" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">💬</span>
-          <div class="project-body">
-            <h3 class="project-title">감정 상태별 명언 추천 앱</h3>
-            <p class="project-desc">일상에서 격려의 문장을 읽고 싶은 20대를 위한 감정 상태별 명언 추천</p>
-          </div>
-        </a>
-        <a class="project" href="code_artifact (4).html" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">🃏</span>
-          <div class="project-body">
-            <h3 class="project-title">카드 뒤집기 게임</h3>
-            <p class="project-desc">초등학교 저학년 학생을 위한 동물 짝 맞추기 게임</p>
-          </div>
-        </a>
-        <a class="project" href="file (3).html" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">❓</span>
-          <div class="project-body">
-            <h3 class="project-title">객관식 퀴즈 앱</h3>
-            <p class="project-desc">독도의 날 4지선다형 문제 풀이</p>
-          </div>
-        </a>
-        <a class="project" href="code_artifact (5).html" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">🔷</span>
-          <div class="project-body">
-            <h3 class="project-title">도형 학습 도구</h3>
-            <p class="project-desc">공간감각 및 도형 학습 필요자를 위한 교구 앱</p>
-          </div>
-        </a>
-        <a class="project" href="file (6).html" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">📜</span>
-          <div class="project-body">
-            <h3 class="project-title">조선시대 역사 연표</h3>
-            <p class="project-desc">조선시대 연도별 주요 사건 인터랙티브 연표</p>
-          </div>
-        </a>
-        <a class="project" href="student_competency_analysis.html" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">📊</span>
-          <div class="project-body">
-            <h3 class="project-title">디지털 리터러시 자기평가</h3>
-            <p class="project-desc">학생 역량 지표 데이터를 다각형 차트로 시각화하고 전후 결과 비교</p>
-          </div>
-        </a>
-        <a class="project" href="file (8).html" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">🎲</span>
-          <div class="project-body">
-            <h3 class="project-title">주사위 시뮬레이터</h3>
-            <p class="project-desc">주사위를 수천 번 던지는 대량 확률 실험</p>
-          </div>
-        </a>
-        <a class="project" href="file (27).html" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">🗣️</span>
-          <div class="project-body">
-            <h3 class="project-title">속담 이어서 말하기 게임</h3>
-            <p class="project-desc">속담의 앞구절 보고 뒤를 맞히기</p>
-          </div>
-        </a>
-        <a class="project" href="math_adventure_fixed.html" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">➕</span>
-          <div class="project-body">
-            <h3 class="project-title">수학 대모험 게임</h3>
-            <p class="project-desc">사칙연산을 게임으로 학습하기</p>
-          </div>
-        </a>
-        <a class="project" href="file (18).html" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">🕒</span>
-          <div class="project-body">
-            <h3 class="project-title">시계 읽기 연습</h3>
-            <p class="project-desc">아날로그 시계를 보고 시각을 읽는 연습</p>
-          </div>
-        </a>
-        <a class="project" href="https://share.gemini.google/03Z62tIiiJJ7" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">🎨</span>
-          <div class="project-body">
-            <h3 class="project-title">캐치마인드</h3>
-            <p class="project-desc">사용자가 그린 그림을 실시간 분석 후 정답을 맞히기</p>
-          </div>
-        </a>
-        <a class="project" href="https://share.gemini.google/tk8Wo8HVa5VT" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">🥗</span>
-          <div class="project-body">
-            <h3 class="project-title">칼로리 자동 계산</h3>
-            <p class="project-desc">음식 사진을 업로드하면 칼로리 계산</p>
-          </div>
-        </a>
-        <a class="project" href="workout-pwa" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">🏋️</span>
-          <div class="project-body">
-            <h3 class="project-title">운동 기록 저장 관리</h3>
-            <p class="project-desc">운동 기록 모바일 앱</p>
-          </div>
-        </a>
-        <a class="project" href="receipt_helper (1).html" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">🧾</span>
-          <div class="project-body">
-            <h3 class="project-title">영수증 정리도우미</h3>
-            <p class="project-desc">영수증 이미지를 자동으로 추출하고 정리</p>
-          </div>
-        </a>
-        <a class="project" href="https://script.google.com/macros/s/AKfycbwBHLo-Gko2oRSC_JZRNgd34_zQ4v6VQ_M5UYeIT5Ly3MLtpn-ZqiwI-MdBEHK6LfA/exec" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">🎂</span>
-          <div class="project-body">
-            <h3 class="project-title">학급 생일 관리 앱</h3>
-            <p class="project-desc">다가오는 반 아이들의 생일 관리</p>
-          </div>
-        </a>
-        <a class="project" href="https://script.google.com/macros/s/AKfycbwumlHmRYZg2SWeRZPD_S8yPPbzfV59U_UHs6tpSIxhG5QQeDTKYq7KFzMQgtBmLMWSww/exec" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">📮</span>
-          <div class="project-body">
-            <h3 class="project-title">비밀 우체통</h3>
-            <p class="project-desc">비대면으로 고민을 상담</p>
-          </div>
-        </a>
-         <a class="project" href="https://script.google.com/macros/s/AKfycbznsw2_yHxiCxQMD2g5-JHSFGGctz5Ta3leE8wkapF0xr5vEmzjR3U6XGBVziRE6ern/exec" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">🎨</span>
-          <div class="project-body">
-            <h3 class="project-title">가상전시관</h3>
-            <p class="project-desc">캐릭터를 조종하고 작품 감상</p>
-          </div>
-        </a>
-        <a class="project" href="file (22).html" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">🛒</span>
-          <div class="project-body">
-            <h3 class="project-title">장보기 미션</h3>
-            <p class="project-desc">초등학생용 경제·합리적 소비 교육</p>
-          </div>
-        </a>
-        <a class="project" href="https://script.google.com/macros/s/AKfycbwj5Sq6n5sWtr1lXjfsPoIktRv44CC3H2x6VyEH_k0uQDCy3pcfKMMPf3GQoQBjE7M3/exec" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">👕</span>
-          <div class="project-body">
-            <h3 class="project-title">티셔츠조사</h3>
-            <p class="project-desc">티셔츠 설문조사</p>
-          </div>
-        </a>
-        <a class="project" href="https://script.google.com/macros/s/AKfycbyBJta1Kt0w3Nra7TI6InRC7MTO3MbLF3GfDXOyebDEFkRg7M8x3AfpHEwBCyF95MQPfQ/exec" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">🔍</span>
-          <div class="project-body">
-            <h3 class="project-title">활동성향조사</h3>
-            <p class="project-desc">초등학생용 나의 활동 성향 알아보기</p>
-          </div>
-        </a>
-        <a class="project" href="https://script.google.com/macros/s/AKfycbyqFJix3oIhZPzuesX3uKfg29bG_9G6JncDHkz8WX0EMy0h2sMsEmfWj6_TT0XzIzNE/exec" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">📢</span>
-          <div class="project-body">
-            <h3 class="project-title">학급 게시판</h3>
-            <p class="project-desc">우리반 중요 학급 공지사</p>
-          </div>
-        </a>
-        <a class="project" href="https://script.google.com/macros/s/AKfycbw09Ty-9TrPgn_HEV3hUgnAe2wrqneK1o7jQiQ5MxLE8xR8wXbqCLsbRpHrYAr5dXvgNQ/exec" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">🏬</span>
-          <div class="project-body">
-            <h3 class="project-title">디지털 상점</h3>
-            <p class="project-desc">칭찬 포인트로 상점 아이템 구매</p>
-          </div>
-        </a>
-        <a class="project" href="text.html" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">📖</span>
-          <div class="project-body">
-            <h3 class="project-title">수준별 독해 변환기</h3>
-            <p class="project-desc">수준에 맞는 글로 변환</p>
-          </div>
-        </a>
-        <a class="project" href="zombie-run-pwa (4)" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">👟</span>
-          <div class="project-body">
-            <h3 class="project-title">좀비로부터 도망치기</h3>
-            <p class="project-desc">좀비로부터 도망치는 러닝 도움 앱</p>
-          </div>
-        </a>
-        <a class="project" href="https://script.google.com/macros/s/AKfycbwhj6G4F2sWAh80UDTSA1pS5A8N4uT3jAi1Rj0gmjFq8NgRlk0GGTjObIvccv5ecVaolQ/exec" target="_blank" rel="noopener">
-          <span class="project-icon" aria-hidden="true">🏢</span>
-          <div class="project-body">
-            <h3 class="project-title">우리 반 주식회사</h3>
-            <p class="project-desc">학급 활동으로 직접 경제 용어 익히기</p>
-          </div>
-        </a>
-        
+      <!-- 카테고리 바로가기 -->
+      <div class="project-cats">
+        <a href="#cat-learn">🎓 학습 도구</a>
+        <a href="#cat-game">🎮 게임·체험</a>
+        <a href="#cat-class">🏫 학급 운영</a>
+        <a href="#cat-life">🌿 생활·건강</a>
+      </div>
+
+      <!-- 카테고리별 프로젝트 (항목 추가 시 해당 .project-list 안에 <a class="project">를 복사) -->
+      <div class="project-group" id="cat-learn">
+        <h3 class="project-group-title"><span aria-hidden="true">🎓</span> 학습 도구 <span class="project-count">8</span></h3>
+        <div class="project-list">
+          <a class="project" href="file (3).html" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">❓</span>
+            <div class="project-body">
+              <h4 class="project-title">객관식 퀴즈 앱</h4>
+              <p class="project-desc">독도의 날 4지선다형 문제 풀이</p>
+            </div>
+          </a>
+          <a class="project" href="code_artifact (5).html" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">🔷</span>
+            <div class="project-body">
+              <h4 class="project-title">도형 학습 도구</h4>
+              <p class="project-desc">공간감각 및 도형 학습 필요자를 위한 교구 앱</p>
+            </div>
+          </a>
+          <a class="project" href="file (18).html" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">🕒</span>
+            <div class="project-body">
+              <h4 class="project-title">시계 읽기 연습</h4>
+              <p class="project-desc">아날로그 시계를 보고 시각을 읽는 연습</p>
+            </div>
+          </a>
+          <a class="project" href="math_adventure_fixed.html" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">➕</span>
+            <div class="project-body">
+              <h4 class="project-title">수학 대모험 게임</h4>
+              <p class="project-desc">사칙연산을 게임으로 학습하기</p>
+            </div>
+          </a>
+          <a class="project" href="file (8).html" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">🎲</span>
+            <div class="project-body">
+              <h4 class="project-title">주사위 시뮬레이터</h4>
+              <p class="project-desc">주사위를 수천 번 던지는 대량 확률 실험</p>
+            </div>
+          </a>
+          <a class="project" href="file (6).html" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">📜</span>
+            <div class="project-body">
+              <h4 class="project-title">조선시대 역사 연표</h4>
+              <p class="project-desc">조선시대 연도별 주요 사건 인터랙티브 연표</p>
+            </div>
+          </a>
+          <a class="project" href="text.html" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">📖</span>
+            <div class="project-body">
+              <h4 class="project-title">수준별 독해 변환기</h4>
+              <p class="project-desc">수준에 맞는 글로 변환</p>
+            </div>
+          </a>
+          <a class="project" href="file (22).html" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">🛒</span>
+            <div class="project-body">
+              <h4 class="project-title">장보기 미션</h4>
+              <p class="project-desc">초등학생용 경제·합리적 소비 교육</p>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="project-group" id="cat-game">
+        <h3 class="project-group-title"><span aria-hidden="true">🎮</span> 게임·체험 <span class="project-count">4</span></h3>
+        <div class="project-list">
+          <a class="project" href="code_artifact (4).html" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">🃏</span>
+            <div class="project-body">
+              <h4 class="project-title">카드 뒤집기 게임</h4>
+              <p class="project-desc">초등학교 저학년 학생을 위한 동물 짝 맞추기 게임</p>
+            </div>
+          </a>
+          <a class="project" href="file (27).html" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">🗣️</span>
+            <div class="project-body">
+              <h4 class="project-title">속담 이어서 말하기 게임</h4>
+              <p class="project-desc">속담의 앞구절 보고 뒤를 맞히기</p>
+            </div>
+          </a>
+          <a class="project" href="https://share.gemini.google/03Z62tIiiJJ7" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">🎨</span>
+            <div class="project-body">
+              <h4 class="project-title">캐치마인드</h4>
+              <p class="project-desc">사용자가 그린 그림을 실시간 분석 후 정답을 맞히기</p>
+            </div>
+          </a>
+          <a class="project" href="https://script.google.com/macros/s/AKfycbznsw2_yHxiCxQMD2g5-JHSFGGctz5Ta3leE8wkapF0xr5vEmzjR3U6XGBVziRE6ern/exec" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">🖼️</span>
+            <div class="project-body">
+              <h4 class="project-title">가상전시관</h4>
+              <p class="project-desc">캐릭터를 조종하고 작품 감상</p>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="project-group" id="cat-class">
+        <h3 class="project-group-title"><span aria-hidden="true">🏫</span> 학급 운영 <span class="project-count">8</span></h3>
+        <div class="project-list">
+          <a class="project" href="https://script.google.com/macros/s/AKfycbwBHLo-Gko2oRSC_JZRNgd34_zQ4v6VQ_M5UYeIT5Ly3MLtpn-ZqiwI-MdBEHK6LfA/exec" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">🎂</span>
+            <div class="project-body">
+              <h4 class="project-title">학급 생일 관리 앱</h4>
+              <p class="project-desc">다가오는 반 아이들의 생일 관리</p>
+            </div>
+          </a>
+          <a class="project" href="https://script.google.com/macros/s/AKfycbwumlHmRYZg2SWeRZPD_S8yPPbzfV59U_UHs6tpSIxhG5QQeDTKYq7KFzMQgtBmLMWSww/exec" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">📮</span>
+            <div class="project-body">
+              <h4 class="project-title">비밀 우체통</h4>
+              <p class="project-desc">비대면으로 고민을 상담</p>
+            </div>
+          </a>
+          <a class="project" href="https://script.google.com/macros/s/AKfycbyqFJix3oIhZPzuesX3uKfg29bG_9G6JncDHkz8WX0EMy0h2sMsEmfWj6_TT0XzIzNE/exec" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">📢</span>
+            <div class="project-body">
+              <h4 class="project-title">학급 게시판</h4>
+              <p class="project-desc">우리반 중요 학급 공지사</p>
+            </div>
+          </a>
+          <a class="project" href="https://script.google.com/macros/s/AKfycbw09Ty-9TrPgn_HEV3hUgnAe2wrqneK1o7jQiQ5MxLE8xR8wXbqCLsbRpHrYAr5dXvgNQ/exec" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">🏬</span>
+            <div class="project-body">
+              <h4 class="project-title">디지털 상점</h4>
+              <p class="project-desc">칭찬 포인트로 상점 아이템 구매</p>
+            </div>
+          </a>
+          <a class="project" href="https://script.google.com/macros/s/AKfycbwhj6G4F2sWAh80UDTSA1pS5A8N4uT3jAi1Rj0gmjFq8NgRlk0GGTjObIvccv5ecVaolQ/exec" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">🏢</span>
+            <div class="project-body">
+              <h4 class="project-title">우리 반 주식회사</h4>
+              <p class="project-desc">학급 활동으로 직접 경제 용어 익히기</p>
+            </div>
+          </a>
+          <a class="project" href="https://script.google.com/macros/s/AKfycbwj5Sq6n5sWtr1lXjfsPoIktRv44CC3H2x6VyEH_k0uQDCy3pcfKMMPf3GQoQBjE7M3/exec" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">👕</span>
+            <div class="project-body">
+              <h4 class="project-title">티셔츠조사</h4>
+              <p class="project-desc">티셔츠 설문조사</p>
+            </div>
+          </a>
+          <a class="project" href="https://script.google.com/macros/s/AKfycbyBJta1Kt0w3Nra7TI6InRC7MTO3MbLF3GfDXOyebDEFkRg7M8x3AfpHEwBCyF95MQPfQ/exec" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">🔍</span>
+            <div class="project-body">
+              <h4 class="project-title">활동성향조사</h4>
+              <p class="project-desc">초등학생용 나의 활동 성향 알아보기</p>
+            </div>
+          </a>
+          <a class="project" href="student_competency_analysis.html" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">📊</span>
+            <div class="project-body">
+              <h4 class="project-title">디지털 리터러시 자기평가</h4>
+              <p class="project-desc">학생 역량 지표 데이터를 다각형 차트로 시각화하고 전후 결과 비교</p>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="project-group" id="cat-life">
+        <h3 class="project-group-title"><span aria-hidden="true">🌿</span> 생활·건강 <span class="project-count">7</span></h3>
+        <div class="project-list">
+          <a class="project" href="file.html" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">✅</span>
+            <div class="project-body">
+              <h4 class="project-title">오늘의 할 일 관리</h4>
+              <p class="project-desc">하루 동안 해야 할 일을 정리하고 확인할 수 있는 할 일 관리 페이지</p>
+            </div>
+          </a>
+          <a class="project" href="https://share.gemini.google/tk8Wo8HVa5VT" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">🥗</span>
+            <div class="project-body">
+              <h4 class="project-title">칼로리 자동 계산</h4>
+              <p class="project-desc">음식 사진을 업로드하면 칼로리 계산</p>
+            </div>
+          </a>
+          <a class="project" href="workout-pwa" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">🏋️</span>
+            <div class="project-body">
+              <h4 class="project-title">운동 기록 저장 관리</h4>
+              <p class="project-desc">운동 기록 모바일 앱</p>
+            </div>
+          </a>
+          <a class="project" href="zombie-run-pwa (4)" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">👟</span>
+            <div class="project-body">
+              <h4 class="project-title">좀비로부터 도망치기</h4>
+              <p class="project-desc">좀비로부터 도망치는 러닝 도움 앱</p>
+            </div>
+          </a>
+          <a class="project" href="receipt_helper (1).html" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">🧾</span>
+            <div class="project-body">
+              <h4 class="project-title">영수증 정리도우미</h4>
+              <p class="project-desc">영수증 이미지를 자동으로 추출하고 정리</p>
+            </div>
+          </a>
+          <a class="project" href="code_artifact (1).html" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">📛</span>
+            <div class="project-body">
+              <h4 class="project-title">디지털 이름 도장 생성 앱</h4>
+              <p class="project-desc">행정 서류 및 공문서 작성을 자주 처리하는 교사를 위한 도장 만들기</p>
+            </div>
+          </a>
+          <a class="project" href="code_artifact (3).html" target="_blank" rel="noopener">
+            <span class="project-icon" aria-hidden="true">💬</span>
+            <div class="project-body">
+              <h4 class="project-title">감정 상태별 명언 추천 앱</h4>
+              <p class="project-desc">일상에서 격려의 문장을 읽고 싶은 20대를 위한 감정 상태별 명언 추천</p>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
 
