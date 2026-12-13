@@ -1,0 +1,17 @@
+{
+  "name": "좀비로부터 도망쳐라",
+  "short_name": "좀비런",
+  "description": "좀비에게 쫓기며 달리는 러닝머신 러닝 게임",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#171b24",
+  "theme_color": "#171b24",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
