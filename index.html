@@ -313,6 +313,38 @@
       font-weight: 700;
       color: #1f2933;
       margin-bottom: 0.8rem;
+      padding: 0.5rem 0.2rem;
+      border-bottom: 1px solid #e8ecf1;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+
+    .project-group-title::-webkit-details-marker {
+      display: none;
+    }
+
+    .project-group-title::after {
+      content: "";
+      margin-left: auto;
+      width: 0.55rem;
+      height: 0.55rem;
+      border-right: 2px solid #a0aec0;
+      border-bottom: 2px solid #a0aec0;
+      transform: rotate(45deg);
+      transition: transform 0.2s ease;
+    }
+
+    .project-group:not([open]) .project-group-title {
+      margin-bottom: 0;
+    }
+
+    .project-group:not([open]) .project-group-title::after {
+      transform: rotate(-45deg);
+    }
+
+    .project-group-title:hover {
+      color: #2b6cb0;
     }
 
     .project-count {
@@ -322,16 +354,6 @@
       background-color: #ebf4ff;
       padding: 0.1rem 0.55rem;
       border-radius: 999px;
-    }
-
-    /* 자체 제작 앱 강조 */
-    .project-group--own .project {
-      background-color: #f5f9ff;
-      border-color: #bcd4f0;
-    }
-
-    .project-group--own .project-icon {
-      background-color: #d6e8ff;
     }
 
     .project-list {
@@ -656,8 +678,8 @@
       </div>
 
       <!-- 카테고리별 프로젝트 (항목 추가 시 해당 .project-list 안에 <a class="project">를 복사) -->
-      <div class="project-group project-group--own" id="cat-own">
-        <h3 class="project-group-title"><span aria-hidden="true">⭐</span> 자체 제작 앱 <span class="project-count">2</span></h3>
+      <details class="project-group" id="cat-own">
+        <summary class="project-group-title"><span aria-hidden="true">⭐</span> 자체 제작 앱 <span class="project-count">2</span></summary>
         <div class="project-list">
           <a class="project" href="zombie-run-pwa (4)" target="_blank" rel="noopener">
             <span class="project-icon" aria-hidden="true">👟</span>
@@ -674,9 +696,9 @@
             </div>
           </a>
         </div>
-      </div>
-      <div class="project-group" id="cat-learn">
-        <h3 class="project-group-title"><span aria-hidden="true">🎓</span> 학습 도구 <span class="project-count">8</span></h3>
+      </details>
+      <details class="project-group" id="cat-learn">
+        <summary class="project-group-title"><span aria-hidden="true">🎓</span> 학습 도구 <span class="project-count">8</span></summary>
         <div class="project-list">
           <a class="project" href="file (3).html" target="_blank" rel="noopener">
             <span class="project-icon" aria-hidden="true">❓</span>
@@ -735,9 +757,9 @@
             </div>
           </a>
         </div>
-      </div>
-      <div class="project-group" id="cat-game">
-        <h3 class="project-group-title"><span aria-hidden="true">🎮</span> 게임·체험 <span class="project-count">4</span></h3>
+      </details>
+      <details class="project-group" id="cat-game">
+        <summary class="project-group-title"><span aria-hidden="true">🎮</span> 게임·체험 <span class="project-count">4</span></summary>
         <div class="project-list">
           <a class="project" href="code_artifact (4).html" target="_blank" rel="noopener">
             <span class="project-icon" aria-hidden="true">🃏</span>
@@ -768,9 +790,9 @@
             </div>
           </a>
         </div>
-      </div>
-      <div class="project-group" id="cat-class">
-        <h3 class="project-group-title"><span aria-hidden="true">🏫</span> 학급 운영 <span class="project-count">7</span></h3>
+      </details>
+      <details class="project-group" id="cat-class">
+        <summary class="project-group-title"><span aria-hidden="true">🏫</span> 학급 운영 <span class="project-count">7</span></summary>
         <div class="project-list">
           <a class="project" href="https://script.google.com/macros/s/AKfycbwBHLo-Gko2oRSC_JZRNgd34_zQ4v6VQ_M5UYeIT5Ly3MLtpn-ZqiwI-MdBEHK6LfA/exec" target="_blank" rel="noopener">
             <span class="project-icon" aria-hidden="true">🎂</span>
@@ -822,9 +844,9 @@
             </div>
           </a>
         </div>
-      </div>
-      <div class="project-group" id="cat-life">
-        <h3 class="project-group-title"><span aria-hidden="true">🌿</span> 생활·건강 <span class="project-count">6</span></h3>
+      </details>
+      <details class="project-group" id="cat-life">
+        <summary class="project-group-title"><span aria-hidden="true">🌿</span> 생활·건강 <span class="project-count">6</span></summary>
         <div class="project-list">
           <a class="project" href="file.html" target="_blank" rel="noopener">
             <span class="project-icon" aria-hidden="true">✅</span>
@@ -869,7 +891,7 @@
             </div>
           </a>
         </div>
-      </div>
+      </details>
     </section>
 
   </main>
@@ -881,5 +903,14 @@
     <p>hanseoyul0810@gmail.com</p>
   </footer>
 
+  <script>
+    // 카테고리 바로가기를 누르면 접힌 묶음을 펼친다
+    document.querySelectorAll('.project-cats a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var d = document.querySelector(a.getAttribute('href'));
+        if (d && d.tagName === 'DETAILS') d.open = true;
+      });
+    });
+  </script>
 </body>
 </html>
